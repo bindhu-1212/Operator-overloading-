@@ -1,0 +1,84 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Matrix
+{   
+    public:
+int rows, columns,i,j,k;
+int **data;
+
+Matrix(int r,int c) : rows(r),columns(c) {
+data = new int*[rows];  
+for(i=0;i<rows;i++)  
+{  
+    data[i]= new int [columns];  
+}  }
+void set()
+{
+cout<<" Enter the elements"<<endl;
+for(i=0;i<rows;i++)
+{
+for(j=0;j<columns;j++)
+{
+cin>>data[i][j];
+}
+}}
+void show()
+{
+cout<<"The elements are ....."<<endl;
+for(i=0;i<rows;i++)
+{
+for(j=0;j<columns;j++)
+{
+cout<<data[i][j];
+}
+cout<<"\n";
+}}
+Matrix operator*(Matrix &other) 
+{
+if(columns!= other.rows)
+{
+cout<<"Multiplication  is impossible ";
+exit(1);
+}
+Matrix result(rows,other.columns);
+for(i=0;i<rows;i++)
+{
+for(j=0;j<other.columns;j++)
+{
+result.data[i][j]=0;
+for(k=0;k<columns;k++)
+{
+result.data[i][j]+=data[i][k]*
+other.data[k][j];
+}
+}
+} 
+return result;
+}
+
+
+~Matrix()
+{
+    for(i=0;i<rows;i++)
+    {
+delete[] data[i];
+}
+    delete [] data;
+
+}};
+int main()
+{
+int r1,c1,r2,c2;
+cout<<"Enter the no.of element for Matrix 1";
+cin>>r1>>c1;
+cout<<"\n Enter the no.element for Matrix 2";
+cin>>r2>>c2;
+Matrix matrix1(r1,c1);
+Matrix matrix2(r2,c2);
+matrix1.set();
+matrix2.set();
+matrix1.show();
+matrix2.show();
+Matrix result = matrix1 * matrix2;
+result.show();
+}
